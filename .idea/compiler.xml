@@ -11,6 +11,7 @@
         <module name="OTP1_inclass1_assignment_AndreiTsizikov" />
         <module name="Assignment_17_Flyweight" />
         <module name="Assignment_21_Facade" />
+        <module name="Assignment_22_Command" />
       </profile>
     </annotationProcessing>
   </component>
