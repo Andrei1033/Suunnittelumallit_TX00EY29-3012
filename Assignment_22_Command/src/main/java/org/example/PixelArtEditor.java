@@ -107,6 +107,13 @@ public class PixelArtEditor extends Application {
                 Rectangle rect = new Rectangle(CELL_SIZE, CELL_SIZE);
                 rect.setStroke(Color.GRAY);
                 rect.setFill(OFF_COLOR);
+                final int row = r;
+                final int col = c;
+                rect.setOnMouseClicked(event -> {
+                    moveCursorTo(cursor, row, col);
+                    new TogglePixelCommand(grid, cursor).execute();
+                    refreshGrid();
+                });
                 cells[r][c] = rect;
                 gp.add(rect, c, r);
             }
@@ -150,17 +157,19 @@ public class PixelArtEditor extends Application {
     }
 
     private void clearGrid() {
+        int savedRow = cursor.getRow();
+        int savedCol = cursor.getCol();
+
         for (int r = 0; r < Grid.SIZE; r++) {
             for (int c = 0; c < Grid.SIZE; c++) {
                 if (grid.getPixel(r, c) == 1) {
-                    int savedRow = cursor.getRow();
-                    int savedCol = cursor.getCol();
                     moveCursorTo(cursor, r, c);
                     new TogglePixelCommand(grid, cursor).execute();
-                    moveCursorTo(cursor, savedRow, savedCol);
                 }
             }
         }
+
+        moveCursorTo(cursor, savedRow, savedCol);
         refreshGrid();
     }
 
